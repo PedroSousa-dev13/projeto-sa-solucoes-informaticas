@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pedrosousa-dev13.github.io/projeto-sa-solucoes-informaticas/sitemap.xml
+Sitemap: https://pedrosousa-dev13.gitlab.io/freelance/projeto-sa-solucoes-informaticas/sitemap.xml

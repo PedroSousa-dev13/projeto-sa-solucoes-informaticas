@@ -2,7 +2,7 @@
 
 Site informativo estático da **S&A Soluções Informáticas**: assistência técnica, websites, lojas online e acompanhamento contínuo. Sem login, sem base de dados, sem custo de alojamento — os pedidos são feitos por email.
 
-🌐 **Site publicado:** https://pedrosousa-dev13.github.io/projeto-sa-solucoes-informaticas/
+🌐 **Site publicado:** https://pedrosousa-dev13.gitlab.io/freelance/projeto-sa-solucoes-informaticas/
 
 ## Captura do site
 
