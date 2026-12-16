@@ -1,0 +1,56 @@
+image: python:3.12-alpine
+
+stages:
+  - pages
+
+pages:
+  stage: pages
+  script:
+    - |
+      python3 - <<'PY'
+      import json
+      import shutil
+      from pathlib import Path
+
+      root = Path('.')
+      cfg = json.loads((root / 'site.config.json').read_text(encoding='utf-8'))
+      cfg['base'] = '/freelance/projeto-sa-solucoes-informaticas/'
+      cfg['siteUrl'] = 'https://pedrosousa-dev13.gitlab.io/freelance/projeto-sa-solucoes-informaticas/'
+
+      dist = root / 'dist'
+      if dist.exists():
+          shutil.rmtree(dist)
+      dist.mkdir(parents=True)
+      shutil.copytree(root / 'assets', dist, dirs_exist_ok=True)
+
+      replacements = {
+          '{{BASE}}': str(cfg.get('base', '')),
+          '{{SITE_URL}}': str(cfg.get('siteUrl', '')),
+          '{{SITE_TITLE}}': str(cfg.get('siteTitle', '')),
+          '{{CONTACT_EMAIL}}': str(cfg.get('contactEmail', '')),
+          '{{CONTACT_PHONE}}': str(cfg.get('contactPhone', '')),
+          '{{CONTACT_ADDRESS}}': str(cfg.get('contactAddress', '')),
+          '{{HOURS}}': str(cfg.get('hours', '')),
+      }
+
+      templates = root / 'templates'
+      for src in templates.rglob('*'):
+          if not src.is_file():
+              continue
+          rel = src.relative_to(templates)
+          out = dist / rel
+          out.parent.mkdir(parents=True, exist_ok=True)
+          text = src.read_text(encoding='utf-8')
+          for key, value in replacements.items():
+              text = text.replace(key, value)
+          out.write_text(text, encoding='utf-8')
+
+      (dist / '.nojekyll').write_text('', encoding='utf-8')
+      PY
+    - mkdir -p public
+    - cp -R dist/. public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
